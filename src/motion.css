@@ -1,0 +1,327 @@
+:root {
+  --surface-rest: 0 3px 10px #1f2a4414, inset 0 1px 0 #ffffff17;
+  --surface-hover: 0 8px 22px #1f2a4426, inset 0 1px 0 #ffffff20;
+  --surface-down: 0 1px 3px #1f2a4414, inset 0 2px 4px #1f2a441f;
+  --surface-tint: #1f2a4409;
+  --motion-curve: cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+:root.night {
+  --surface-rest: 0 4px 12px #03081650, inset 0 1px 0 #ffffff17;
+  --surface-hover: 0 8px 23px #03081680, inset 0 0 0 1px #e6f4ff40;
+  --surface-down: 0 1px 4px #03081642, inset 0 2px 5px #0308164f;
+  --surface-tint: #ffffff0b;
+}
+/* Only a genuine control gets a pressed state. */
+:is(.btn, .home-action, .mode-card, .choice, .floating, .clinic-tabs a):not(
+  :disabled,
+  [aria-disabled='true']
+) {
+  box-shadow: var(--surface-rest);
+  transition:
+    transform 0.18s var(--motion-curve),
+    box-shadow 0.18s ease-out,
+    background-color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    color 0.18s ease-out;
+}
+.mode-card.selected,
+.night .mode-card.selected,
+.choice:has(input:checked) {
+  box-shadow:
+    var(--surface-rest),
+    inset 0 0 0 1px currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root
+    :is(.btn, .home-action, .mode-card, .choice, .floating, .clinic-tabs a):not(
+      :disabled,
+      [aria-disabled='true']
+    ):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--surface-hover);
+    transition-duration: 0.21s;
+  }
+  :root
+    :is(.home-action, .mode-card, .choice, .clinic-tabs a):not(:disabled, [aria-disabled='true']):hover {
+    box-shadow:
+      var(--surface-hover),
+      inset 0 0 0 80rem var(--surface-tint);
+  }
+  .night :is(.home-action, .mode-card, .choice, .clinic-tabs a):hover {
+    border-color: var(--steel);
+  }
+  .night .choice:not(:has(input:checked)):hover {
+    background: var(--panel);
+  }
+}
+:root
+  :is(.btn, .home-action, .mode-card, .choice, .floating, .clinic-tabs a):not(
+    :disabled,
+    [aria-disabled='true']
+  ):active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow: var(--surface-down);
+  transition-duration: 0.1s;
+}
+:root :is(.btn, .floating):disabled,
+.btn[aria-disabled='true'] {
+  box-shadow: none;
+  transform: none;
+}
+:root :is(.tool, .icon-btn, .textlink, .desktop-nav a, .menu-groups a) {
+  transition:
+    background-color 0.17s ease-out,
+    color 0.17s ease-out,
+    border-color 0.17s ease-out,
+    text-decoration-color 0.17s ease-out;
+}
+:root :is(.tool, .icon-btn, .textlink, .desktop-nav a, .menu-groups a):active {
+  background-color: var(--blue);
+  color: var(--navy);
+}
+@media (hover: hover) {
+  .desktop-nav a:hover,
+  .textlink:hover {
+    text-decoration-color: var(--navy);
+  }
+}
+/* A card enclosing several controls responds only to interaction with a child. */
+:root :is(.tip-card, .reading-card) {
+  transition:
+    border-color 0.18s ease-out,
+    background-color 0.19s ease-out,
+    box-shadow 0.19s ease-out;
+}
+:root :is(.tip-card, .reading-card):is(:focus-within, :has(button:hover, summary:hover, a:hover)) {
+  border-color: var(--steel);
+  box-shadow: var(--surface-hover);
+}
+.pick-topic[aria-pressed='true']:not(:hover) {
+  background: var(--panel);
+  border-color: var(--navy);
+}
+.tip-card:has(.pick-topic[aria-pressed='true']) {
+  border-color: var(--steel);
+}
+
+/* Native controls remain focusable and preserve their labels and semantics. */
+@media (forced-colors: none) {
+  .choice input[type='radio'] {
+    appearance: none;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    background: var(--panel);
+    border: 1.6px solid var(--steel);
+    border-radius: 50%;
+    transition: background-color 0.15s ease-out;
+  }
+  .night .choice input[type='radio'] {
+    outline: none;
+  }
+  .choice input[type='radio']:checked {
+    color: #fff;
+    background: #1f2a44;
+    border-color: #1f2a44;
+  }
+  .choice input[type='radio']:checked::after {
+    content: '';
+    width: 0.58em;
+    height: 0.31em;
+    border: solid currentColor;
+    border-width: 0 0 0.135em 0.135em;
+    transform: translateY(-0.05em) rotate(-45deg);
+    animation: tick-in 0.16s ease-out;
+  }
+}
+@keyframes tick-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.05em) rotate(-45deg) scale(0.65);
+  }
+}
+@keyframes selected-in {
+  from {
+    opacity: 0.1;
+    transform: scale(0.8);
+  }
+}
+.selector svg,
+.pick-topic[aria-pressed='true'] svg,
+.guide-topic .fold-label svg:last-child:not(:first-child) {
+  animation: selected-in 0.17s ease-out;
+}
+@keyframes open-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes mist-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+dialog[open] {
+  animation: open-sheet 0.19s var(--motion-curve);
+}
+dialog[open]::backdrop {
+  animation: mist-in 0.17s ease-out;
+}
+.progress-track {
+  height: 0.55rem;
+  border-radius: 1rem;
+  background: var(--line);
+  position: relative;
+  margin-top: 0.7rem;
+  overflow: hidden;
+}
+.progress-track progress {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+}
+.progress-track span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--steel);
+  transform-origin: left;
+  transition: transform 0.22s ease-out;
+}
+.night .progress-track {
+  background: var(--base-steel);
+  outline: 1px solid var(--mist);
+  outline-offset: 1px;
+}
+.night .progress-track span {
+  background: var(--accent);
+}
+.high .progress-track {
+  background: var(--panel);
+  outline: 2px solid currentColor;
+}
+@media (forced-colors: active) {
+  .progress-track progress {
+    opacity: 1;
+  }
+  .progress-track span {
+    display: none;
+  }
+}
+@media (max-width: 40rem) {
+  .guide .risk-run .progress-track {
+    margin-top: 0.25rem;
+  }
+}
+/* Switch foreground and surface contrast together. Ease only between
+   nearby shades of the destination palette, never across grey-on-grey. */
+:root.theme-shift,
+:root.theme-shift *:not(.lake video) {
+  transition-property: transform, box-shadow, border-color, opacity !important;
+}
+@keyframes settle-surface {
+  from {
+    background-color: var(--settle);
+  }
+}
+@keyframes settle-sky {
+  from {
+    opacity: 0.68;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root.theme-shift:not(.reduce-motion, .high) {
+    --settle: var(--blue);
+    animation: settle-surface 0.19s ease-out;
+  }
+  :root.night.theme-shift {
+    --settle: #23353b;
+  }
+  :root.theme-shift:not(.reduce-motion, .high)
+    :is(.panel, .mode-card, dialog, header:not(.intro-header), footer) {
+    animation: settle-surface 0.19s ease-out;
+  }
+  :root.theme-shift:not(.reduce-motion) .lake {
+    animation: settle-sky 0.2s ease-out;
+  }
+}
+.export-options .textlink {
+  min-height: 2.5rem;
+}
+.export-options .check {
+  min-height: 2rem;
+  align-items: flex-start;
+}
+.export-options .check input[type='checkbox'] {
+  min-width: 24px;
+  min-height: 24px;
+  margin-top: 0;
+}
+@supports selector(details::details-content) {
+  :root.reduce-motion details::details-content {
+    transition: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition: none !important;
+    }
+  }
+}
+/* Never interpolate from dark text on a light surface to the reverse on selection. */
+:root .btn.tab,
+:root.night .btn.primary,
+:root.night .choice,
+:root .choice input[type='radio'] {
+  transition-property: transform, box-shadow, border-color;
+}
+:root.night .btn.primary:not(:disabled):hover:focus-visible {
+  outline-color: var(--mist);
+}
+:root.night .choice:has(input:checked) {
+  box-shadow:
+    var(--surface-rest),
+    inset 0 0 0 1px var(--base-navy);
+}
+/* Respect both local and system motion preferences. */
+:root.reduce-motion *,
+:root.reduce-motion *::after,
+:root.reduce-motion *::before,
+:root.reduce-motion *::backdrop {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+:root.reduce-motion
+  :is(.btn, .home-action, .mode-card, .choice, .floating, .clinic-tabs a):is(:active, :hover) {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  :root :is(.btn, .home-action, .mode-card, .choice, .floating, .clinic-tabs a):is(:active, :hover) {
+    transform: none !important;
+  }
+}
+@media print {
+  .lake :is(video, canvas) {
+    display: none;
+  }
+}

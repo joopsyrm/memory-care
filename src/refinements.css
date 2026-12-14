@@ -1,0 +1,236 @@
+.home-hero h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.tools .tool span.desktop-caption {
+  display: none;
+}
+@media (min-width: 64rem) {
+  body:not(.larger) .tools .tool span.desktop-caption {
+    display: inline;
+  }
+  body:not(.larger) .tools .tool {
+    font-size: 1rem;
+    padding: 0.65rem;
+    gap: 0.45rem;
+  }
+  body:not(.larger) .topline {
+    width: min(94%, 96rem);
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: 0.55rem;
+  }
+  body:not(.larger) .topline .tools {
+    flex-wrap: wrap;
+  }
+  body:not(.larger) .desktop-nav {
+    display: flex;
+    order: 3;
+    flex: 0 0 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 2.15rem;
+    border-top: 1px solid var(--line);
+    margin-top: 0.55rem;
+  }
+  body:not(.larger) .desktop-nav a {
+    padding: 0.62rem 0 0.28rem;
+  }
+}
+@media (min-width: 53rem) and (max-width: 64rem) {
+  .intro-header .tools .tool span.desktop-caption {
+    display: inline;
+  }
+}
+@media screen {
+  :root.night:not(.high) {
+    --bg: #0b1325;
+    --panel: #1f2a44;
+    --blue: #31496a;
+    --sand: #474043;
+    --steel: #edf4ff;
+    --mist: #d0dfed;
+    --line: #94abc3;
+    --accent: #f7f5f0;
+    --shadow: 0 6px 22px #050b1938;
+  }
+  :root.night.high {
+    --bg: #060b16;
+    --panel: #121c32;
+    --blue: #1f2a44;
+    --sand: #2d2932;
+  }
+  .night :is(select, textarea, input:not([type='checkbox'], [type='radio'])) {
+    background-color: var(--bg);
+    color: #fff;
+  }
+  .night :is(.record, .panel, .notice, .choice, .step-card, details) {
+    border-color: var(--line);
+  }
+  .night .outline:not(:hover, [aria-pressed='true']) {
+    color: white;
+    background: var(--bg);
+  }
+  .night :is(.primary, .secondary, .btn, .tool):disabled {
+    opacity: 1;
+    color: #e3ecf7;
+    background: #364966;
+    border: 1px dashed var(--mist);
+  }
+  .night .choice:not(:has(input:checked)) {
+    background: var(--bg);
+  }
+  .night .btn.primary:not(:disabled):hover,
+  .night .floating:hover {
+    background: #e8dcc8;
+  }
+  .night .textlink {
+    text-decoration-color: var(--mist);
+  }
+  .night .menu-btn {
+    border-color: var(--mist);
+  }
+}
+.update-note,
+.urgent {
+  padding: 0.85em 1em;
+  color: var(--navy);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--navy);
+  border-radius: 0.7rem;
+  font-weight: 600;
+}
+.step-card {
+  padding: 1em;
+  border-radius: 1rem;
+  background: var(--blue);
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.step-card .row {
+  column-gap: 1.35em;
+  row-gap: 0.3em;
+}
+.step-card .textlink,
+.step-card .check {
+  min-height: 2.75rem;
+}
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(6em, 100%), 1fr));
+  gap: 0.5em;
+}
+.week-grid > div {
+  background: var(--blue);
+  border-radius: 0.85rem;
+  padding: 0.65em;
+  text-align: center;
+}
+.daily-plan .step-card p {
+  white-space: pre-wrap;
+}
+.trend-list {
+  display: grid;
+  gap: 1em;
+  list-style: none;
+  padding: 0;
+}
+.trend-list .bar-row {
+  display: grid;
+  grid-template-columns: minmax(8em, auto) 1fr minmax(3em, auto);
+}
+.bar-row .track {
+  overflow: hidden;
+}
+.export-options fieldset,
+.export-options .field,
+.export-options input,
+.navigator select {
+  min-width: 0;
+  max-width: 100%;
+}
+.export-options fieldset {
+  border-top: 1px solid var(--line);
+  padding: 0.6em 0;
+}
+.export-options legend {
+  font-weight: 600;
+}
+@media (max-width: 40rem) {
+  .trend-list .bar-row,
+  .larger .trend-list .bar-row {
+    grid-template-columns: 1fr auto;
+    gap: 0.4em;
+  }
+  .trend-list .track {
+    grid-row: 2;
+    grid-column: span 2;
+  }
+  .step-card {
+    padding: 0.85em;
+  }
+  .step-card .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .guide .container-main:has(.risk-run) {
+    width: 94%;
+    padding-block: 0.65rem 2rem;
+  }
+  .guide .risk-run,
+  .guide .risk-run .panel {
+    gap: 0.65rem;
+  }
+  .guide .risk-run .panel {
+    padding: 0.85rem;
+  }
+  .guide .risk-run .section-head {
+    gap: 0.5rem;
+    line-height: 1.25;
+  }
+  .guide .risk-run .step-title {
+    font-size: 1.1em;
+    line-height: 1.24;
+  }
+  .guide .risk-run :is(.btn, .textlink, .choice, summary) {
+    min-height: 3rem;
+    padding-block: 0.35rem;
+  }
+  .guide .risk-run .btn {
+    padding-inline: 0.6rem;
+    flex: auto;
+  }
+  .guide .risk-run .section-head .btn {
+    flex: none;
+  }
+  .guide .risk-run .choice-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(6.6rem, 100%), 1fr));
+    gap: 0.55rem;
+  }
+  .guide .risk-run .choice {
+    padding: 0.4rem 0.55rem;
+    gap: 0.5rem;
+  }
+  .guide .risk-run progress {
+    margin-top: 0.25rem;
+  }
+}
+/* Page changes focus the main landmark, while interactive controls retain their focus ring. */
+.night main#content:focus {
+  outline: none;
+}
+.step-card .check {
+  align-items: center;
+}
+.step-card .check input {
+  margin-top: 0;
+}
+@media (min-width: 53.01rem) and (max-width: 68rem) {
+  .threecol > .home-action:last-child {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,135 @@
+.clinic-overview {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--gap);
+}
+.clinic-map {
+  container-type: inline-size;
+  --map-paper: var(--bg);
+  --map-ink: var(--heading);
+  --map-street: #fffefa;
+  --map-land: #edeade;
+  --map-park: #c1d9bf;
+  --map-wall: #96b0a7;
+  --map-block: #ccdbd6;
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--map-land);
+  overflow: hidden;
+}
+:root[data-theme='sunset'] .clinic-map {
+  --map-street: #fff9ee;
+  --map-land: #f5dfc7;
+  --map-park: #e1d4e5;
+  --map-wall: #c18976;
+  --map-block: #eab9a4;
+}
+.night .clinic-map {
+  --map-street: #6f929e;
+  --map-land: #1d3139;
+  --map-park: #295348;
+  --map-wall: #628a93;
+  --map-block: #395765;
+}
+:root.high .clinic-map {
+  --map-street: var(--panel);
+  --map-land: var(--sand);
+  --map-park: var(--blue);
+  --map-wall: var(--steel);
+  --map-block: var(--blue);
+}
+.clinic-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.clinic-map .map-labels {
+  fill: var(--map-ink);
+  stroke: var(--map-paper);
+}
+.clinic-map .map-streets {
+  stroke: var(--map-street);
+}
+.clinic-map .map-park {
+  fill: var(--map-park);
+}
+.clinic-map .map-blocks {
+  fill: var(--map-block);
+  stroke: var(--map-wall);
+}
+.clinic-flag {
+  filter: drop-shadow(0 3px 4px #1f2a4440);
+}
+.clinic-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55em;
+}
+.clinic-address svg {
+  color: var(--action);
+  margin-top: 0.12em;
+}
+.larger .clinic-overview {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 60rem) {
+  .clinic-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .clinic-map {
+    width: min(100%, 32rem);
+    justify-self: center;
+  }
+}
+.clinic-atlas {
+  scroll-margin-top: 7rem;
+}
+.clinic-card {
+  scroll-margin-top: 1rem;
+}
+.guide:not(.larger) .clinic-card {
+  scroll-margin-top: 7.5rem;
+}
+.clinic-card:focus,
+.clinic-card:target {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+}
+.clinic-atlas iframe {
+  width: 100%;
+  height: clamp(28rem, 60vh, 38rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.clinic-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14em, 100%), 1fr));
+  gap: 0.6em;
+}
+.clinic-tabs a {
+  display: flex;
+  color: var(--heading);
+  text-decoration: none;
+  align-items: center;
+  text-align: left;
+  gap: 0.45em;
+  padding: 0.6em;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.clinic-tabs a:hover,
+.clinic-tabs [aria-current='location'] {
+  background: var(--green);
+  box-shadow: inset 0 0 0 1px var(--action);
+  border-color: var(--action);
+}
+.clinic-tabs svg {
+  width: 2.6em;
+  height: 2.6em;
+  flex: none;
+}

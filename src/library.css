@@ -1,0 +1,191 @@
+.library-filter .compact-filter {
+  display: none;
+}
+.reading-card .row.muted {
+  line-height: 1.35;
+}
+.search-bar input::placeholder {
+  opacity: 1;
+  color: var(--steel);
+}
+@media (min-width: 64rem) {
+  .current-results .record-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+  .larger .current-results .record-summary,
+  .guide .current-results .record-summary {
+    display: flex;
+    align-items: stretch;
+  }
+}
+@media (max-width: 53rem) {
+  .library-filter .compact-filter {
+    display: flex;
+  }
+  .library-filter .themes {
+    display: none;
+  }
+  .library-filter .search-bar {
+    display: contents;
+  }
+  .search-bar .btn {
+    align-self: flex-start;
+    order: 1;
+  }
+}
+.sources {
+  align-self: stretch;
+  min-width: 0;
+}
+.sources .textlink {
+  overflow-wrap: anywhere;
+}
+.reading-card .section-head {
+  gap: 0.15em;
+}
+.reading-card .section-head .row {
+  margin-top: 0;
+}
+.reading-card .card-bottom {
+  margin-top: auto;
+  padding-top: 0.45rem;
+}
+.reading-card .article-heading {
+  font-size: 1.43em;
+}
+.reading .row,
+.reading-card .row,
+.library-filter .row {
+  margin-top: 0;
+}
+.reading .muted {
+  line-height: 1.45;
+}
+.reading p {
+  line-height: 1.65;
+}
+.bookmark {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  min-width: 48px;
+  border-radius: 0.9em;
+  color: var(--steel);
+}
+.bookmark:hover,
+.bookmark[aria-pressed='true'] {
+  color: var(--navy);
+  background: var(--blue);
+}
+.search-bar {
+  display: flex;
+  align-items: end;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+.search-bar .field {
+  flex: 1;
+  min-width: min(100%, 16em);
+}
+.library-filter .themes {
+  gap: 0.5em;
+}
+.themes .btn {
+  font-size: 1em;
+  text-align: left;
+  padding: 0.6em 1em;
+}
+.library-filter .tab[aria-pressed='true']:hover {
+  background: var(--navy);
+  color: var(--btntext);
+}
+.explanation {
+  background: var(--blue);
+  padding: 0.5em 1.15em 0.85em;
+  border-radius: 1rem;
+}
+.explanation h4 {
+  font-weight: 600;
+  font-size: 1.13em;
+}
+.workbook textarea {
+  min-height: 4.7em;
+}
+.workbook p[role='status']:empty {
+  display: none;
+}
+.workbook .check {
+  min-height: 2.6rem;
+  align-items: center;
+}
+.workbook .check input {
+  margin-top: 0;
+}
+.workbook fieldset {
+  min-width: 0;
+}
+@media (max-width: 38rem) {
+  .reading-card .article-heading {
+    font-size: 1.24em;
+  }
+  .themes .btn {
+    padding: 0.52em 0.76em;
+  }
+  .reading-card .card-bottom > .btn {
+    width: 100%;
+  }
+  .workbook .panel {
+    padding: 0.85em;
+  }
+  .explanation {
+    padding: 0.35em 0.85em 0.75em;
+  }
+}
+@media print {
+  .sources {
+    display: none;
+  }
+}
+.explanation > .textlink {
+  display: inline-block;
+  margin-top: 0.85em;
+}
+.explanation .field,
+.explanation .field select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+.explanation .field select {
+  white-space: normal;
+}
+.explanation h4,
+.explanation p {
+  max-width: 68ch;
+}
+.daily-step h4 {
+  font-weight: 600;
+}
+@media (max-width: 38rem) {
+  .larger .record-summary .explanation {
+    padding: 0;
+    background: transparent;
+  }
+
+  .larger .explanation .field select {
+    padding: 0.3em 1.15em 0.3em 0.2em;
+    background-position: right 0.15em center;
+    background-size: 0.9em;
+    border-radius: 0.35em;
+    overflow-wrap: anywhere;
+  }
+  .larger .daily-step {
+    display: block;
+  }
+  .larger .daily-step > svg {
+    margin-bottom: 0.35em;
+  }
+}

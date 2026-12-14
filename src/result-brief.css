@@ -1,0 +1,483 @@
+html:has(#result-list) {
+  scrollbar-gutter: stable;
+}
+.result-tools {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em 1em;
+}
+.result-switch {
+  position: relative;
+  container: result-tabs / inline-size;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));
+  grid-auto-rows: 1fr;
+  flex: 1 1 26em;
+  max-width: 29em;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid var(--mist);
+  border-radius: 0.9rem;
+  background: var(--panel);
+  gap: 4px;
+}
+.result-switch a,
+.result-slider > span {
+  display: block;
+  align-content: center;
+  min-height: 46px;
+  padding: 0.54em 0.45em;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 0.7rem;
+  line-height: 1.3;
+  color: var(--heading);
+  font-weight: 580;
+}
+.result-switch a:not([aria-current]):hover {
+  background: var(--green);
+}
+/* Slide one mask over both labels so text stays legible at every position. */
+.result-slider {
+  position: absolute;
+  inset: 4px;
+  display: grid;
+  grid-template-columns: inherit;
+  grid-auto-rows: inherit;
+  gap: inherit;
+  pointer-events: none;
+  user-select: none;
+  background: var(--action);
+  --slide-x: calc(50% + 2px);
+  --slide-y: 0px;
+  clip-path: inset(0 var(--slide-x) var(--slide-y) 0 round 0.7rem);
+  transition: clip-path 260ms cubic-bezier(0.35, 0, 0.2, 1);
+}
+.result-slider > span {
+  color: var(--btntext);
+}
+.result-switch a:last-of-type[aria-current] ~ .result-slider {
+  clip-path: inset(var(--slide-y) 0 0 var(--slide-x) round 0.7rem);
+}
+/* At large text sizes the links can stack, so follow the same grid vertically. */
+@media (width > 38rem) {
+  @container result-tabs (width < calc(24em + 4px)) {
+    .result-slider {
+      --slide-x: 0px;
+      --slide-y: calc(50% + 2px);
+    }
+  }
+}
+@media (forced-colors: active) {
+  .result-slider {
+    display: none;
+  }
+  .result-switch a[aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+    font-weight: 700;
+  }
+}
+.result-tools > .row {
+  gap: 0.3em 1em;
+}
+.result-tools .textlink {
+  display: inline-flex;
+  min-height: 44px;
+  gap: 0.4em;
+}
+.result-tools svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+@media (max-width: 38rem) {
+  .result-tools {
+    gap: 0.25em;
+  }
+  .result-switch {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.8em), 1fr));
+  }
+  @container result-tabs (width < calc(13.6em + 4px)) {
+    .result-slider {
+      --slide-x: 0px;
+      --slide-y: calc(50% + 2px);
+    }
+  }
+  .result-switch a span,
+  .result-slider > span > span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .result-tools > .row {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.25em;
+  }
+}
+.result-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.7em 1.15em;
+}
+.result-privacy > p {
+  flex: 1 1 12em;
+  font-variant-numeric: tabular-nums;
+}
+.result-label {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.result-label > span {
+  grid-area: 1 / 1;
+  align-self: center;
+  text-wrap: balance;
+  hyphens: auto;
+}
+.result-label > [aria-hidden='true'] {
+  visibility: hidden;
+}
+.result-title .result-label {
+  display: grid;
+}
+.result-title .result-label > span {
+  align-self: end;
+}
+.result-privacy .toggle-results {
+  min-height: max(48px, 3rem);
+  max-width: 100%;
+  padding-inline: 1em;
+}
+/* Keep the click target stationary, including on pointer down. */
+:root .result-privacy .btn.toggle-results:not(:disabled):is(:hover, :active) {
+  transform: none;
+}
+.record-reveal .record-content {
+  padding-block-start: 0.65em;
+}
+#result-list {
+  overflow-anchor: none;
+}
+.result-privacy .toggle-results svg,
+.report-fold > summary svg,
+.trends > summary svg {
+  flex: none;
+}
+@media (max-width: 32rem) {
+  .larger .result-privacy .toggle-results {
+    flex-direction: column;
+    gap: 0.22em;
+    padding: 0.38em 0.18em;
+  }
+  .larger .result-history {
+    width: 100%;
+    padding-inline: 0.2em;
+  }
+}
+.record {
+  container-type: inline-size;
+}
+.record-identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65em;
+}
+.record-identity > div {
+  display: grid;
+  min-width: 0;
+  gap: 0.22em;
+}
+.record-eye.tool {
+  flex: none;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0.55em 0.82em;
+  border-radius: 0.9rem;
+  background: var(--panel);
+  border: 1px solid var(--mist);
+  color: var(--heading);
+}
+.record-eye.tool:is(:hover, [aria-expanded='true']) {
+  border-color: var(--action);
+  background: var(--blue);
+}
+.record-eye.tool svg {
+  width: 1.28em;
+  height: 1.28em;
+}
+@container (max-width: 20em) {
+  .record-eye.tool > .result-label {
+    display: none;
+  }
+  .record-eye.tool {
+    padding: 0.45em;
+  }
+}
+@container (max-width: 10em) {
+  .record-identity {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 43rem) {
+  .result-privacy {
+    row-gap: 0.4em;
+  }
+  .result-privacy .toggle-results {
+    width: 100%;
+  }
+}
+.result-brief {
+  --maintain-bg: #dcebdd;
+  --observe-bg: #f5e9c9;
+  --consult-bg: #f2dad1;
+  --neutral-bg: #ddeaf2;
+  --signal: var(--neutral-bg);
+  background: var(--signal);
+  color: var(--navy);
+  border-radius: 0.9rem;
+  padding: 0.88em 1em;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+:root[data-theme='sunset'] .result-brief {
+  --maintain-bg: #e1e9d5;
+  --observe-bg: #f8e3b8;
+  --consult-bg: #f3d0c3;
+  --neutral-bg: #e8dfef;
+}
+.night .result-brief {
+  --maintain-bg: #174c40;
+  --observe-bg: #51421d;
+  --consult-bg: #583333;
+  --neutral-bg: #253f5c;
+}
+.result-brief[data-tone='maintain'] {
+  --signal: var(--maintain-bg);
+}
+.result-brief[data-tone='observe'] {
+  --signal: var(--observe-bg);
+}
+.result-brief[data-tone='consult'] {
+  --signal: var(--consult-bg);
+}
+.high .result-brief {
+  border: 2px solid currentColor;
+  background: color-mix(in srgb, var(--signal) 55%, var(--panel));
+}
+.result-brief p {
+  max-width: 64ch;
+}
+.result-overview .brief-reading h4 {
+  font-weight: 600;
+  color: var(--heading);
+}
+.container-main:has(.current-results) > .notice {
+  padding-block: 0.7em;
+}
+.record.flow.tight {
+  gap: 0;
+}
+.record .record-identity,
+.record .record-actions {
+  margin-top: 0;
+  row-gap: 0.35em;
+}
+.record-identity h3 {
+  font:
+    600 1.1em/1.35 'Onest Variable',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.012em;
+}
+.report-fold {
+  scroll-margin-top: 1.5rem;
+}
+.record .record-actions .textlink {
+  min-height: max(44px, 2.4em);
+}
+.record-identity .muted {
+  gap: 0.45em;
+  font-variant-numeric: tabular-nums;
+}
+.record-identity svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.result-overview,
+.brief-reading,
+.brief-step {
+  display: grid;
+  align-content: start;
+  gap: 0.75em;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.result-overview {
+  padding: 0.3em 0;
+  line-height: 1.48;
+}
+.result-headline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+  margin-bottom: 0.3em;
+  color: var(--heading);
+}
+.result-headline h4 {
+  font:
+    600 1.04em/1.32 'Onest Variable',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.result-headline svg {
+  margin-top: 0.04em;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  stroke-width: 1.65;
+  color: currentColor;
+}
+.result-topics {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 0.42em;
+  margin: 0;
+  padding: 0;
+}
+.result-topics li {
+  font-size: 1em;
+  font-weight: 500;
+  background: var(--panel);
+  border-radius: 0.6em;
+  padding: 0.25em 0.65em;
+  margin: 0;
+}
+.result-topics .more-topics {
+  background: transparent;
+  padding-inline: 0.1em;
+  font-weight: 400;
+}
+.brief-step {
+  background: color-mix(in srgb, var(--blue) 62%, var(--panel));
+  border-radius: 0.9em;
+  padding: 0.95em 1.1em;
+}
+.risk-results .brief-step {
+  background: color-mix(in srgb, var(--risk-surface) 25%, var(--panel));
+}
+.high .brief-step,
+.high .result-topics li {
+  background: var(--panel);
+  border: 1px solid currentColor;
+}
+.next-action strong {
+  display: block;
+  margin-bottom: 0.14em;
+  color: var(--heading);
+}
+.brief-actions:empty {
+  display: none;
+}
+.brief-actions .btn {
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.3;
+}
+.result-number,
+.result-comparison {
+  font-variant-numeric: tabular-nums;
+}
+.record .disclosure > summary {
+  box-shadow: none;
+}
+.record .disclosure:not([open]) > summary {
+  background: transparent;
+}
+.reading-parts,
+.record-data {
+  max-width: 72ch;
+}
+.reading-parts h4,
+.record-data h4 {
+  font-size: 1.06em;
+  font-weight: 600;
+  color: var(--heading);
+  margin-bottom: 0.2em;
+}
+.record-data .result-sources,
+.reading-parts + .record-data,
+.reading-parts .clarify {
+  padding-top: 1em;
+  margin-top: 0.65em;
+  border-top: 1px solid var(--line);
+}
+.reading-parts [role='status']:empty {
+  margin: 0;
+  height: 0;
+}
+.record .clarify :is(select, .field) {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.record .clarify select {
+  white-space: normal;
+}
+@media (min-width: 64rem) {
+  body:not(.larger, .guide) .current-results .result-overview {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    gap: 1.65em;
+  }
+  body:not(.larger, .guide) .current-results .brief-reading {
+    padding-block: 0.55em;
+  }
+}
+@media (max-width: 38rem) {
+  body:not(.larger) .container-main:has(.current-results) {
+    gap: 0.75rem;
+  }
+  .result-brief {
+    padding: 0.72em;
+  }
+  .guide .brief-step {
+    padding: 0.6em;
+  }
+  .brief-step {
+    padding: 0.8em;
+  }
+  .brief-actions .btn {
+    width: 100%;
+    padding-inline: 0.6em;
+  }
+  .record .disclosure .fold-action span {
+    display: none;
+  }
+  .record .disclosure .fold-action {
+    display: flex;
+  }
+  .record .disclosure .fold-label {
+    flex-basis: 60%;
+  }
+}
+.larger .result-brief {
+  padding: 0.5em;
+}
+.larger .brief-step {
+  padding: 0.45em;
+}
+.larger .record .clarify select {
+  padding-inline: 0.2em 1.15em;
+}

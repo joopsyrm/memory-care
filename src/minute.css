@@ -1,0 +1,471 @@
+/* A short daily activity, visually separate from the assessment cards. */
+.minute {
+  --minute-paper: color-mix(in srgb, var(--tips-surface) 60%, var(--panel));
+  --minute-face: #fffaf1;
+  --minute-tile: color-mix(in srgb, var(--tips-surface) 30%, var(--panel));
+  --minute-ink: var(--action);
+  margin-inline: 0.35%;
+  border-radius: 1.45rem;
+  background: var(--minute-paper);
+  border-color: color-mix(in srgb, var(--tips-surface) 60%, var(--line));
+  padding: clamp(20px, 2vw, 32px) 2.15%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 24px);
+}
+:root[data-theme='sunset'] .minute {
+  --minute-paper: color-mix(in srgb, var(--blue) 78%, var(--panel));
+  --minute-tile: color-mix(in srgb, var(--blue) 46%, var(--panel));
+}
+:root.night .minute {
+  --minute-paper: #1a3e3d;
+  --minute-tile: #2a4548;
+}
+:root.high .minute {
+  --minute-paper: var(--panel);
+  --minute-tile: var(--bg);
+  border: 2px solid currentColor;
+}
+.minute h2 {
+  font-size: clamp(1.85rem, 2.52vw, 2.5rem);
+  font-weight: 550;
+}
+.minute-copy p {
+  margin-block: 0.3em 0.42em;
+  line-height: 1.35;
+}
+.minute-duration,
+.minute-note p[role='status'] {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--steel);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.minute-duration {
+  font-size: max(1rem, 0.95em);
+}
+.minute-duration svg {
+  width: 1.14em;
+  height: 1.14em;
+}
+.minute-icon {
+  width: clamp(2.15rem, 3.2vw, 2.8rem);
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--minute-ink);
+  stroke-width: 1.45;
+}
+.larger .sheet:has(> .minute-game) {
+  padding-inline: var(--sheet-edge, 0.7rem);
+}
+.minute-game {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  gap: clamp(14px, 1em, 24px);
+  line-height: 1.42;
+}
+.minute-game > .minute-icon {
+  align-self: center;
+  width: 2.65rem;
+}
+.minute-game h3 {
+  font-size: 1.36em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.minute-game h3:focus,
+.minute-prompt:focus {
+  outline: none;
+}
+.minute-game > p {
+  text-wrap: pretty;
+}
+.minute-game .minute-aside {
+  font-size: max(1rem, 0.94em);
+  color: var(--steel);
+}
+.minute-game fieldset {
+  min-width: 0;
+}
+.minute-game legend {
+  margin-inline: auto;
+  font-weight: 550;
+  margin-bottom: 0.6em;
+}
+.minute-game .btn,
+.minute-game .textlink,
+.minute > .btn {
+  min-height: 48px;
+}
+.minute-actions,
+.minute-note {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em 1.1em;
+}
+.minute-note {
+  background: var(--minute-tile);
+  padding: 1em;
+  border-radius: 1rem;
+}
+.minute-note .btn {
+  width: 100%;
+}
+.minute-note p[role='status'] {
+  color: var(--heading);
+}
+.minute-success {
+  align-self: center;
+  width: 3em;
+  height: 3em;
+  color: var(--minute-ink);
+  stroke-width: 1.45;
+}
+.minute-status {
+  font-weight: 500;
+  text-wrap: balance;
+}
+.minute-hint {
+  display: grid;
+  place-items: center;
+}
+.minute-hint > span {
+  grid-area: 1 / 1;
+}
+.minute-hint > span[aria-hidden] {
+  visibility: hidden;
+}
+.minute-options,
+.minute-words,
+.minute-targets,
+.minute-pairs,
+.minute-odd {
+  display: grid;
+  gap: clamp(8px, 0.7em, 14px);
+}
+.minute-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.minute-words {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.minute-options button,
+.minute-words button,
+.minute-odd button,
+.minute-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: max(48px, 2.9em);
+  min-width: 0;
+  border-radius: 0.8rem;
+  font-weight: 500;
+  line-height: 1.25;
+  border: 1px solid var(--mist);
+  color: var(--navy);
+  background: var(--minute-tile);
+  box-shadow: var(--surface-rest);
+  transition:
+    background-color 0.18s ease-out,
+    box-shadow 0.18s ease-out,
+    border-color 0.18s ease-out;
+}
+.minute-options button,
+.minute-words button {
+  padding: 0.52em 0.38em;
+  gap: 0.24em;
+}
+.minute-words button svg {
+  position: absolute;
+  inset: auto 0.16em 0.1em auto;
+}
+.minute-options button:not([aria-pressed='true']) svg,
+.minute-words button:not([aria-pressed='true']) svg {
+  display: none;
+}
+.minute-game button[aria-pressed='true'] {
+  background: var(--minute-ink);
+  color: var(--btntext);
+  border-color: var(--minute-ink);
+}
+.minute-game button[aria-pressed] svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.minute-game .minute-words button[aria-pressed] svg {
+  width: 0.8em;
+  height: 0.8em;
+  stroke-width: 2.5;
+}
+.minute-targets {
+  list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.1em), 1fr));
+  padding: 0;
+  margin: 0;
+}
+.minute-targets li {
+  background: var(--minute-tile);
+  border-radius: 0.9rem;
+  margin: 0;
+  color: var(--heading);
+  font-weight: 600;
+  font-size: 1.2em;
+  padding: 0.95em 0.35em;
+}
+.minute-odd {
+  gap: clamp(6px, 1.35vw, 12px);
+  max-width: 100%;
+  width: 26rem;
+  align-self: center;
+}
+.minute-odd button {
+  aspect-ratio: 1;
+  width: 100%;
+  min-height: 0;
+  border-radius: clamp(9px, 2vw, 16px);
+  color: var(--minute-ink);
+}
+.minute-odd svg {
+  width: 53%;
+  height: 53%;
+  stroke-width: 1.7;
+}
+.minute-game button[aria-disabled='true'] {
+  cursor: default;
+}
+.minute-odd button[aria-disabled='true'] {
+  background: var(--bg);
+  color: var(--steel);
+  border-style: dashed;
+}
+.minute-odd button span {
+  position: absolute;
+  width: 70%;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+}
+.minute-pairs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  perspective: 950px;
+}
+.minute-pairs[data-count='4'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 19rem);
+  align-self: center;
+}
+.minute-card {
+  width: 100%;
+  min-height: 48px;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  aspect-ratio: 0.96;
+  transition: transform 0.28s var(--motion-curve);
+  transform-style: preserve-3d;
+}
+.minute-card[data-open='true'] {
+  transform: rotateY(180deg);
+}
+.minute-card-back,
+.minute-card-front {
+  border-radius: inherit;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1px solid var(--mist);
+  overflow: hidden;
+}
+.minute-card-back {
+  flex-direction: column;
+  gap: 4%;
+  color: var(--minute-ink);
+  background: var(--minute-tile);
+  font-variant-numeric: tabular-nums;
+}
+.minute-card-back svg {
+  width: 32%;
+  height: 32%;
+  stroke-width: 1.4;
+}
+.minute-card-front {
+  transform: rotateY(180deg);
+  background: var(--minute-face);
+}
+.minute-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.minute-card[data-paired='true'] .minute-card-front {
+  border: 2px solid var(--action);
+}
+.minute-card-front svg {
+  position: absolute;
+  bottom: 4%;
+  right: 4%;
+  width: clamp(21px, 1.5em, 30px);
+  height: auto;
+  padding: 3px;
+  border-radius: 50%;
+  color: var(--btntext);
+  background: var(--minute-ink);
+  stroke-width: 2.6;
+}
+@media (hover: hover) {
+  .minute-game
+    :is(.minute-options, .minute-words, .minute-pairs, .minute-odd)
+    button:not([aria-disabled='true']):hover {
+    box-shadow:
+      var(--surface-hover),
+      0 0 0 2px var(--minute-ink);
+    border-color: var(--minute-ink);
+  }
+}
+:root.high .minute-game :is(button, li, .minute-card-back, .minute-card-front) {
+  border-color: var(--navy);
+}
+:root.high .minute-game button[aria-pressed='true'] {
+  outline: 1px solid var(--navy);
+  outline-offset: -3px;
+}
+@media (max-width: 52rem) {
+  .minute {
+    padding: 1.2rem;
+    gap: 14px 18px;
+  }
+  .minute h2 {
+    font-size: 1.65rem;
+  }
+}
+@media (max-width: 43rem) {
+  .minute {
+    grid-template-columns: auto minmax(0, 1fr);
+    margin-inline: 0;
+    padding: 1rem;
+    gap: 16px 10px;
+  }
+  .minute > .minute-icon {
+    align-self: start;
+    width: 1.85rem;
+    margin-top: 0.1rem;
+  }
+  .minute > .btn {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .minute-copy p {
+    font-size: 1em;
+  }
+}
+@media (max-width: 34rem) {
+  .minute-options {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .minute-options button,
+  .minute-words button {
+    padding: 0.42em 0.15em;
+  }
+  .minute-game .minute-targets {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .minute-targets li {
+    padding: 0.58em 0.35em;
+  }
+  .minute-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .minute-actions > .btn {
+    width: 100%;
+  }
+  .minute-words {
+    gap: 8px;
+  }
+  .minute-pairs {
+    gap: 8px;
+  }
+  .minute-card {
+    aspect-ratio: 0.77;
+  }
+  .minute-card-back {
+    font-size: max(1rem, 0.95em);
+  }
+}
+@media (max-width: 24rem) {
+  .minute h2 {
+    font-size: 1.42rem;
+  }
+  .guide .minute-words {
+    grid-template-columns: 1fr;
+  }
+}
+.larger .minute {
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: 0;
+  padding: clamp(14px, 3vw, 26px);
+}
+.larger .minute-copy,
+.larger .minute > .btn {
+  grid-area: auto;
+}
+.larger .minute > .minute-icon {
+  width: 1.65rem;
+}
+.larger .minute h2 {
+  font-size: 1.15em;
+}
+.larger .minute-options,
+.larger .minute-words {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6em), 1fr));
+}
+.larger .minute-card-back {
+  font-size: min(1em, 26px);
+}
+.larger .minute-odd,
+.larger .minute-pairs {
+  gap: 6px;
+}
+.larger .minute-note {
+  padding: 12px;
+}
+.larger .minute-game .btn {
+  padding-inline: 0.4em;
+}
+@media (max-height: 34rem) {
+  .minute-game > .minute-icon {
+    display: none;
+  }
+  .minute-game :is(.minute-odd, .minute-pairs) {
+    max-width: min(100%, max(290px, 100dvh - 100px));
+    gap: 6px;
+    align-self: center;
+  }
+}
+@media (forced-colors: active) {
+  .minute-game button[aria-pressed='true'] {
+    border: 3px solid Highlight;
+  }
+  .minute-card-back {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .minute-card-front {
+    forced-color-adjust: none;
+  }
+}

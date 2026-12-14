@@ -1,0 +1,747 @@
+/* Compact touch layout. Font sizes still follow the selected reading mode. */
+.dismiss span {
+  display: none;
+}
+@media screen and (max-width: 64rem), screen and (pointer: coarse) {
+  :root {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  input:not([type='checkbox'], [type='radio']),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+    max-width: 100%;
+  }
+  input[type='date'],
+  input[type='time'] {
+    min-height: 48px;
+    display: block;
+    text-align: left;
+  }
+  input::-webkit-date-and-time-value {
+    text-align: left;
+  }
+  input[type='date']::-webkit-datetime-edit,
+  input[type='time']::-webkit-datetime-edit {
+    padding: 0;
+  }
+  .breadcrumb .textlink,
+  .section-head > .textlink,
+  .row > .textlink,
+  .flow > .textlink,
+  .workbook .check,
+  .menu-groups a,
+  footer nav a,
+  .suggestions .btn,
+  .check,
+  .export-options .check {
+    min-height: 44px;
+  }
+  .breadcrumb,
+  .breadcrumb .textlink,
+  .section-head > .textlink,
+  .menu-groups a,
+  footer nav a,
+  .row > .textlink,
+  .flow > .textlink {
+    display: flex;
+    align-items: center;
+  }
+  .breadcrumb {
+    margin-block: -0.42rem;
+    row-gap: 0;
+  }
+  .guide
+    :is(
+      .breadcrumb .textlink,
+      .section-head > .textlink,
+      .menu-groups a,
+      footer nav a,
+      .row > .textlink,
+      .flow > .textlink,
+      .check,
+      .btn,
+      .tool
+    ) {
+    min-height: 48px;
+  }
+  .check {
+    padding-block: 0.3em;
+  }
+  .check input[type='checkbox'] {
+    min-width: 24px;
+    min-height: 24px;
+  }
+  .step-card .check,
+  .workbook .check {
+    align-items: center;
+  }
+  footer nav {
+    gap: 0.2rem 1.3rem;
+  }
+  footer {
+    padding-bottom: max(1.7rem, env(safe-area-inset-bottom));
+  }
+  /* Make form content scroll within the part of the window above the keyboard. */
+  dialog[open] {
+    --room: var(--visible-height, 100dvh);
+    --sheet-edge: clamp(12px, 4vw, 24px);
+    --sheet-bar: 58px;
+    inset-block-start: var(--visible-top, 0px);
+    inset-block-end: calc(100% - var(--room) - var(--visible-top, 0px));
+    max-height: calc(var(--room) - 24px);
+    width: min(38rem, 95vw);
+    max-width: 95vw;
+    scroll-padding-block: calc(var(--sheet-bar) + 10px) 18px;
+    overflow: auto;
+  }
+  dialog.wide[open] {
+    width: min(70rem, 95vw);
+  }
+  dialog .sheet {
+    padding: 0 var(--sheet-edge) var(--sheet-edge);
+    --gap: 1rem;
+  }
+  .sheet > .section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    gap: 10px;
+    align-items: center;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    min-height: var(--sheet-bar);
+    margin: 0 calc(-1 * var(--sheet-edge)) 0.9rem;
+    padding: 7px var(--sheet-edge);
+  }
+  .sheet > .section-head h2 {
+    line-height: 1.2;
+    font-size: 1.28rem;
+    letter-spacing: -0.03em;
+    hyphens: auto;
+  }
+  dialog .dismiss .icon-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.4rem;
+  }
+  .guide dialog .dismiss .icon-btn {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  .long-heading,
+  .larger .sheet {
+    display: flex;
+    flex-direction: column;
+  }
+  :is(.long-heading, .larger .sheet) > .section-head {
+    display: contents;
+  }
+  :is(.long-heading, .larger .sheet) > .section-head h2 {
+    margin: 0.55em 0;
+    flex: none;
+    font-size: 1.12em;
+  }
+  :is(.long-heading, .larger .sheet) .dismiss {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    order: -1;
+    margin: 0 calc(-1 * var(--sheet-edge));
+    padding: 5px var(--sheet-edge);
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+  }
+  :is(.long-heading, .larger .sheet) .dismiss .icon-btn {
+    width: auto;
+    height: auto;
+    min-height: 48px;
+    gap: 0.45em;
+    font-size: min(1em, 24px);
+    padding: 4px 12px;
+  }
+  :is(.long-heading, .larger .sheet) .dismiss span {
+    display: inline;
+  }
+  dialog .menu-groups {
+    gap: 0.95rem;
+  }
+  .menu-groups > div + div {
+    border-top: 1px solid var(--line);
+    padding-top: 0.8rem;
+  }
+  .menu-groups a {
+    padding-block: 0.42em;
+  }
+  .chat-log {
+    scroll-margin-block: 8px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .chat .message-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.45rem;
+  }
+  .message-form .btn {
+    padding: 0.6em;
+    min-width: 48px;
+  }
+  .message-form input {
+    padding-inline: 0.75em;
+  }
+  .chat .suggestions {
+    gap: 0.5rem;
+  }
+  .chat-log p {
+    max-width: 98%;
+  }
+  .chat > .row > .sources {
+    flex: 1 0 100%;
+  }
+  .chat-log .urgent {
+    padding: 0.75em;
+  }
+  .chat-log .urgent .btn {
+    padding: 0.62em 0.7em;
+  }
+}
+@media screen and (max-width: 38rem) {
+  body:not(.larger) header .topline,
+  body:not(.larger) .intro-header .topline {
+    width: 95%;
+    min-height: clamp(60px, 3.8rem, 72px);
+    row-gap: 4px;
+    padding-block: 6px;
+  }
+  body:not(.larger) header .tools .tool {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px;
+    font-size: 1rem;
+  }
+  body.guide:not(.larger) header .tools .tool {
+    min-width: 48px;
+    min-height: 48px;
+  }
+  body:not(.larger) header .brand svg {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+  body:not(.larger) header .brand {
+    gap: 0.28rem;
+  }
+  body:not(.larger) header .topline .tools {
+    gap: 1px;
+  }
+  body:not(.larger) .container-main {
+    width: 93%;
+    padding-top: 1rem;
+  }
+  body:not(.larger) .container-main:has(.home-hero) {
+    padding-top: 0.38rem;
+  }
+  body.on-welcome:not(.larger) .welcome .hero {
+    padding-top: 0.85rem;
+  }
+  .on-welcome:not(.larger) .welcome .hero {
+    margin-bottom: 1rem;
+  }
+  .on-welcome:not(.larger) .modes {
+    margin-top: 0.95rem;
+    gap: 0.65rem;
+  }
+  .on-welcome:not(.larger) .mode-card {
+    padding-block: 0.8rem;
+  }
+  .on-welcome:not(.larger) .continue {
+    margin-top: 1rem;
+  }
+  .hero p {
+    line-height: 1.4;
+  }
+  .guide:not(.larger) .home-hero + .section-head {
+    gap: 0.35rem;
+  }
+  .guide:not(.larger) .home-hero + .section-head .tool {
+    font-size: 1.25rem;
+  }
+  .guide:not(.larger) .home-hero + .section-head h2 {
+    font-size: 1.5rem;
+  }
+  .home-action h3 {
+    margin-bottom: 0.22em;
+  }
+  body:not(.guide, .larger) .action-grid .home-action {
+    gap: 0.44rem;
+  }
+  .home-hero ~ .daily-plan {
+    margin: 0;
+    padding: 1rem;
+  }
+  .home-hero ~ .daily-plan .add-step {
+    padding-inline: 0.9em;
+  }
+  .home-hero ~ .daily-plan > .row:first-child {
+    gap: 0.85rem;
+  }
+  .row > .sources {
+    flex: 1 0 100%;
+  }
+  .method-filter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .method-filter .btn {
+    width: 100%;
+    padding-inline: 0.35em;
+    gap: 0.3em;
+  }
+  .method-filter .btn:first-child {
+    grid-column: 1/-1;
+  }
+  .guide .method-filter,
+  .larger .method-filter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide .method-filter .btn,
+  .larger .method-filter .btn {
+    min-height: 3rem;
+    padding-block: 0.42em;
+  }
+  .test-run .row.between {
+    gap: 0.55rem;
+  }
+  .test-run .row.between > .btn {
+    padding-inline: 0.65em;
+  }
+  .test-run .section-head .btn {
+    padding: 0.5em 0.78em;
+  }
+  .test-run .section-head {
+    gap: 0.6rem;
+    line-height: 1.28;
+  }
+  .test-run .section-head strong {
+    text-wrap: pretty;
+  }
+  .explanation {
+    padding: 0.55rem 0.5rem;
+  }
+  .record .disclosure > summary {
+    gap: 0.4em;
+    padding: 0.6em;
+  }
+  .record .fold-inner {
+    padding-inline: 0.12em;
+  }
+  .record .explanation .fold-inner {
+    padding: 0.65rem 0.12rem;
+  }
+  .record .response-list {
+    padding-inline-start: 1.25em;
+  }
+  .record .response-list > li {
+    padding-block: 0.65em;
+  }
+  .current-results > .panel {
+    padding: 0.9rem;
+  }
+  .current-results .record {
+    padding-top: 0.8em;
+  }
+  .chat {
+    padding: 0.85rem;
+  }
+  dialog .chat {
+    padding: 0;
+  }
+  .chat .suggestions button {
+    width: 100%;
+  }
+  .chat-log p {
+    padding: 0.7em;
+  }
+  .chat-log,
+  dialog .chat-log {
+    min-height: 0;
+    max-height: max(8rem, min(46dvh, 24rem));
+  }
+  .chat > .muted {
+    line-height: 1.38;
+  }
+  .chat.flow.tight {
+    gap: 0.75rem;
+  }
+  dialog .chat .message-form {
+    margin-bottom: 0.25rem;
+  }
+  .step-card .row:first-of-type {
+    gap: 0.15rem;
+  }
+  .library-filter .search-bar input {
+    padding-inline: 0.66em;
+  }
+  .library-filter,
+  .reading-card {
+    padding: 1rem;
+  }
+}
+@media screen and (min-width: 22.25rem) and (max-width: 38rem) {
+  /* Wrap the two complete groups, never individual words in the brand. */
+  body:not(.larger) header:not(.intro-header) .topline .brand {
+    max-width: none;
+    width: min-content;
+    flex: none;
+    font-size: 1rem;
+    overflow-wrap: normal;
+  }
+  body:not(.larger) header:not(.intro-header) .topline .brand span {
+    max-width: none;
+    min-width: min-content;
+  }
+}
+@media screen and (max-width: 27.5rem) {
+  body:not(.larger) header:not(.intro-header) .topline {
+    justify-content: center;
+    column-gap: max(4px, calc(100% - 224px - 8.65rem));
+  }
+  body.guide:not(.larger) header:not(.intro-header) .topline {
+    column-gap: max(4px, calc(100% - 195px - 8.65rem));
+  }
+  body:not(.larger) header:not(.intro-header) .topline .tools {
+    margin-inline: 0;
+  }
+}
+@media screen and (max-width: 22.24rem) {
+  body:not(.larger) header .topline .tools {
+    gap: 0.45rem;
+  }
+  .guide .home-hero + .section-head h2 {
+    flex-basis: 100%;
+  }
+  .guide .home-hero + .section-head {
+    justify-content: flex-start;
+  }
+  .method-filter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet > .section-head h2 {
+    font-size: 1.16rem;
+  }
+  .selection h2 {
+    gap: 0.3rem;
+  }
+}
+/* Keep the test content and touch targets full size. Reduce space around them. */
+@media screen and (max-width: 48rem), screen and (max-height: 31rem) {
+  body:not(.larger) .container-main:has(.test-run) {
+    width: min(94%, 48rem);
+    padding-top: 0.56rem;
+  }
+  body:not(.larger) .test-run,
+  body:not(.larger) .test-run .panel,
+  body:not(.larger) .survey-run .panel > .flow {
+    gap: 0.66rem;
+  }
+  body:not(.larger) .test-run .panel {
+    padding: 0.84rem;
+  }
+  body:not(.larger) .test-run .section-head {
+    gap: 0.6rem;
+    line-height: 1.26;
+  }
+  body:not(.larger) .test-run .section-head .btn {
+    min-height: 48px;
+    padding: 0.46em 0.7em;
+    gap: 0.3em;
+  }
+  body:not(.larger) .test-run .progress-track {
+    margin-top: 0.34rem;
+  }
+  body:not(.larger) .survey-run .muted {
+    line-height: 1.32;
+  }
+  body:not(.larger) .test-run .step-title {
+    font-size: 1.22em;
+    line-height: 1.25;
+  }
+  body.guide:not(.larger) .test-run .step-title {
+    font-size: 1.1em;
+  }
+  body:not(.larger) .test-run .choice-list {
+    gap: 0.43rem;
+  }
+  body:not(.larger) .test-run .choice {
+    min-height: 48px;
+    padding: 0.38em 0.6em;
+    gap: 0.55em;
+  }
+  body:not(.larger) .test-run .row.between .btn {
+    min-height: 48px;
+    padding: 0.45em 0.7em;
+  }
+  body:not(.larger) .risk-run .choice-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body:not(.larger) .risk-run summary {
+    min-height: 48px;
+    padding: 0.4em 0.58em;
+  }
+  body:not(.larger) .test-run .tool {
+    padding: 0.35rem 0.45rem;
+  }
+  .guide:not(.larger) .survey-run .choice-list {
+    gap: 6px;
+  }
+  .guide:not(.larger) .survey-run .choice {
+    padding-block: 0.26em;
+  }
+  .guide:not(.larger) .survey-run .panel,
+  .guide:not(.larger) .survey-run .panel > .flow {
+    gap: 0.5rem;
+  }
+  .guide .risk-run .textlink {
+    padding-block: 0.15rem;
+  }
+  .guide .risk-run .fold-label {
+    flex-basis: 7.25em;
+  }
+  .guide .risk-run .fold-action {
+    font-size: 1rem;
+  }
+}
+@media screen and (max-height: 31rem) {
+  .guide header {
+    position: relative;
+  }
+  .guide :is(input, summary, button, a) {
+    scroll-margin-top: 12px;
+  }
+  body:not(.larger) header .topline {
+    min-height: 56px;
+    padding-block: 4px;
+  }
+  body:not(.larger) .test-run > .section-head {
+    gap: 12px;
+  }
+  body:not(.larger) .test-run > .section-head .btn {
+    padding: 0.36em 0.74em;
+  }
+  body:not(.larger) .test-run {
+    gap: 0.45rem;
+  }
+  body:not(.larger) .test-run > .section-head + div:not(.panel) {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+  }
+  .test-run > .section-head + div > .progress-track {
+    flex: 1;
+  }
+  body:not(.larger) .test-run > .section-head + div > .progress-track {
+    margin: 0;
+  }
+  dialog[open] {
+    max-height: calc(var(--room) - 8px);
+  }
+  dialog .chat-log,
+  .chat-log {
+    min-height: 0;
+    max-height: max(8rem, 50dvh);
+  }
+  .sheet > .section-head {
+    padding-block: 3px;
+    min-height: 52px;
+    margin-bottom: 12px;
+  }
+}
+@media screen and (max-width: 48rem) {
+  body.larger {
+    --gap: 0.65rem;
+    --pad: 0.5rem;
+  }
+  /* At large text sizes, avoid fitting the mode name into the space
+     between an absolute selection marker and the card edge. */
+  .larger .modes {
+    margin-top: 0.5rem;
+    gap: 0.55rem;
+  }
+  .larger .mode-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem;
+    align-items: flex-start;
+    gap: 0.3rem;
+    text-align: left;
+  }
+  .larger .mode-card .selector {
+    position: static;
+    transform: none;
+    width: 1rem;
+    height: 1rem;
+    min-width: 26px;
+    min-height: 26px;
+  }
+  .larger .mode-card .mode-name {
+    font-size: 1rem;
+    margin: 0;
+  }
+  .larger .mode-card .mode-desc {
+    font-size: 1rem;
+    text-wrap: pretty;
+  }
+  .larger .page-title h1 {
+    font-size: 1.04rem;
+    letter-spacing: -0.03em;
+  }
+  .larger .page-title p {
+    font-size: 1em;
+  }
+  .larger .container-main {
+    width: 94%;
+    padding-top: 0.7rem;
+  }
+  .larger .flow.tight {
+    gap: 0.6rem;
+  }
+  .larger .panel,
+  .larger .notice,
+  .larger .step-card,
+  .larger .current-results > .panel,
+  .larger .home-hero ~ .daily-plan,
+  .larger .action-grid .home-action {
+    padding: clamp(10px, 3vw, 16px);
+  }
+  .larger .action-grid,
+  .larger .home-hero ~ .daily-plan {
+    margin-inline: 0;
+  }
+  .larger .disclosure > summary {
+    padding: 0.42em 0.36em;
+    gap: 0.32em;
+  }
+  .larger .fold-inner {
+    padding: 0.46em 0.06em;
+  }
+  .larger .fold-label {
+    hyphens: auto;
+  }
+  .larger .guide-topic .fold-label {
+    flex-wrap: wrap;
+    gap: 0.32em;
+  }
+  .larger .guide-topic .fold-label span {
+    flex-basis: 100%;
+  }
+  .larger .guide-topic .fold-label svg:last-child:not(:first-child) {
+    order: -1;
+  }
+  .larger
+    :is(.notice, .chat-log p, .explanation, .response-list, .step-card, .sheet, .disclosure, .check) {
+    hyphens: auto;
+  }
+  .larger .notice {
+    flex-wrap: wrap;
+    gap: 0.3em;
+  }
+  .larger .check {
+    gap: 0.3em;
+  }
+  .larger .sheet .row:has(> output) {
+    gap: 6px;
+  }
+  .larger .sheet .row:has(> output) button {
+    padding-inline: 0;
+  }
+  .larger :is(.btn, .tool) {
+    padding-inline: 0.4em;
+    gap: 0.3em;
+  }
+  .larger .fold-action {
+    font-size: 1rem;
+  }
+  .larger .message-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .larger .message-form .btn {
+    padding: 0.38em;
+  }
+  .larger .message-form .btn:after {
+    content: 'Отправить';
+  }
+  .larger .chat-log p {
+    max-width: 100%;
+    padding: 0.4em;
+  }
+  .larger :is(.hero, .home-hero) h1 {
+    line-height: 1.16;
+  }
+  .larger .test-run .choice {
+    padding: 0.35em;
+    gap: 0.38em;
+  }
+  .larger .test-run .section-head strong {
+    flex-basis: 100%;
+  }
+  .larger .test-run .section-head .btn {
+    min-height: 48px;
+    padding: 0.32em 0.45em;
+  }
+  .larger .test-run .step-title {
+    font-size: 1.06em;
+  }
+  .larger .test-run .choice-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .larger .test-run .row.between .btn {
+    padding: 0.36em;
+  }
+  .larger .test-run .choice input {
+    max-width: 1em;
+    max-height: 1em;
+  }
+  .larger .record .disclosure > summary,
+  .larger .explanation {
+    padding: 0.36rem;
+  }
+  .larger .record .explanation .fold-inner {
+    padding: 0.36rem 0;
+  }
+  .larger .explanation .disclosure .fold-label {
+    flex-basis: 100%;
+  }
+  .larger .record .response-list {
+    padding-left: 0;
+    list-style-position: inside;
+  }
+  .larger .chat-log .urgent {
+    padding: 0.35em;
+  }
+  .larger .chat-log .urgent .btn {
+    padding: 0.28em;
+    flex-wrap: wrap;
+  }
+  .larger .field :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+    padding: 0.48em 0.36em;
+  }
+  .larger .field select {
+    background-position: right 0.38em center;
+    padding-right: 1.6em;
+  }
+  .larger dialog .sheet {
+    padding: 0 12px 12px;
+    --sheet-edge: 12px;
+  }
+  .larger .sheet > .section-head h2 {
+    flex-basis: auto;
+    font-size: 1rem;
+  }
+  .larger :is(.btn, .textlink, .field, .page-title, p) {
+    hyphens: auto;
+  }
+}
