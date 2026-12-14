@@ -169,7 +169,6 @@ input[type='file']::file-selector-button {
   }
 }
 .home-hero h1 {
-  font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.12;
 }
@@ -281,7 +280,6 @@ dialog .chat-log {
   margin-inline: auto;
 }
 .step-title {
-  font-size: 1.72em;
   outline: none;
 }
 progress {
@@ -378,9 +376,6 @@ progress::-webkit-progress-value {
     100% auto;
   background-position: bottom;
 }
-.larger .hero h1 {
-  font-size: 2rem;
-}
 .larger .modes,
 .larger .threecol,
 .larger .twocol,
@@ -426,9 +421,6 @@ progress::-webkit-progress-value {
       100% 100%,
       140% 100%;
   }
-  .home-hero h1 {
-    font-size: clamp(1.6rem, 6.6vw, 2.4rem);
-  }
   .floating {
     width: 3rem;
     height: 3rem;
@@ -454,9 +446,6 @@ progress::-webkit-progress-value {
   .guide .home-action {
     align-items: flex-start;
     gap: 0.7em;
-  }
-  .guide .home-action h3 {
-    font-size: 1.04em;
   }
   .choices .btn {
     flex-direction: row;
@@ -493,9 +482,6 @@ progress::-webkit-progress-value {
 .larger .tools {
   gap: 0.4rem;
 }
-.larger .topline .brand {
-  font-size: min(1.25rem, 28px);
-}
 .larger .tools .tool span {
   display: none;
 }
@@ -518,22 +504,6 @@ progress::-webkit-progress-value {
 }
 .larger .btn {
   padding: 0.56em 0.7em;
-}
-.larger .hero h1,
-.larger h1,
-.larger .home-hero h1 {
-  font-size: clamp(1.2rem, 7.8vw, 2rem);
-}
-.larger h2,
-.larger .sheet h2,
-.larger .selection h2,
-.larger .step-title {
-  font-size: 1.15em;
-}
-.larger h3,
-.larger .mode-name,
-.larger .article-heading {
-  font-size: 1.08em;
 }
 .larger .sheet > .section-head {
   align-items: flex-start;
@@ -572,7 +542,6 @@ progress::-webkit-progress-value {
     flex-basis: 100%;
   }
   .larger .sheet > .section-head > :first-child {
-    font-size: 1.03rem;
     flex-basis: calc(100% - 68px);
   }
   .larger dialog {
@@ -604,11 +573,6 @@ progress::-webkit-progress-value {
   }
   .larger .home-hero {
     padding: 0.65rem 0.3rem;
-  }
-  .larger .hero h1,
-  .larger h1,
-  .larger .home-hero h1 {
-    font-size: 1.06em;
   }
   .larger .hero p {
     font-size: 1rem;
@@ -669,8 +633,6 @@ progress::-webkit-progress-value {
   gap: 0.35em 0.5em;
 }
 .method-heading h2 {
-  font-size: 1.77em;
-  font-weight: 550;
   letter-spacing: -0.03em;
 }
 .method-heading span {
@@ -683,7 +645,7 @@ progress::-webkit-progress-value {
   font-size: 1.05em;
 }
 .method-card .method-purpose {
-  font-size: clamp(1rem, 5.95cqi, 0.94em);
+  font-size: var(--type-caption);
   font-weight: 400;
   line-height: 1.38;
   letter-spacing: -0.012em;
@@ -705,9 +667,6 @@ progress::-webkit-progress-value {
   padding-inline: var(--sheet-edge, 0.7rem);
 }
 @container (max-width: 20em) {
-  .method-heading h2 {
-    font-size: 1.48em;
-  }
   .method-actions {
     grid-template-columns: minmax(0, 0.97fr) minmax(0, 1.03fr);
     gap: 0.45em;
@@ -718,14 +677,8 @@ progress::-webkit-progress-value {
   }
 }
 @container (max-width: 13.8em) {
-  .method-heading h2 {
-    font-size: 1.25em;
-  }
   .method-actions {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .method-actions .btn {
-    font-size: min(1em, max(1rem, 14cqi));
   }
 }
 .daily-plan ul {

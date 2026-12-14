@@ -24,6 +24,7 @@ import './assistant.css'
 import './minute.css'
 import { Tour } from './tour'
 import './controls.css'
+import './typography.css'
 
 function PageContent() {
   const { guide, page, advanced, open } = useApp()

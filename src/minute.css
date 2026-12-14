@@ -27,10 +27,6 @@
   --minute-tile: var(--bg);
   border: 2px solid currentColor;
 }
-.minute h2 {
-  font-size: clamp(1.85rem, 2.52vw, 2.5rem);
-  font-weight: 550;
-}
 .minute-copy p {
   margin-block: 0.3em 0.42em;
   line-height: 1.35;
@@ -347,9 +343,6 @@
     padding: 1.2rem;
     gap: 14px 18px;
   }
-  .minute h2 {
-    font-size: 1.65rem;
-  }
 }
 @media (max-width: 43rem) {
   .minute {
@@ -408,9 +401,6 @@
   }
 }
 @media (max-width: 24rem) {
-  .minute h2 {
-    font-size: 1.42rem;
-  }
   .guide .minute-words {
     grid-template-columns: 1fr;
   }
@@ -426,9 +416,6 @@
 }
 .larger .minute > .minute-icon {
   width: 1.65rem;
-}
-.larger .minute h2 {
-  font-size: 1.15em;
 }
 .larger .minute-options,
 .larger .minute-words {

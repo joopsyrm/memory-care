@@ -119,7 +119,6 @@
   }
   .sheet > .section-head h2 {
     line-height: 1.2;
-    font-size: 1.28rem;
     letter-spacing: -0.03em;
     hyphens: auto;
   }
@@ -143,7 +142,6 @@
   :is(.long-heading, .larger .sheet) > .section-head h2 {
     margin: 0.55em 0;
     flex: none;
-    font-size: 1.12em;
   }
   :is(.long-heading, .larger .sheet) .dismiss {
     position: sticky;
@@ -265,12 +263,6 @@
   }
   .guide:not(.larger) .home-hero + .section-head {
     gap: 0.35rem;
-  }
-  .guide:not(.larger) .home-hero + .section-head .tool {
-    font-size: 1.25rem;
-  }
-  .guide:not(.larger) .home-hero + .section-head h2 {
-    font-size: 1.5rem;
   }
   .home-action h3 {
     margin-bottom: 0.22em;
@@ -397,7 +389,6 @@
     max-width: none;
     width: min-content;
     flex: none;
-    font-size: 1rem;
     overflow-wrap: normal;
   }
   body:not(.larger) header:not(.intro-header) .topline .brand span {
@@ -429,9 +420,6 @@
   }
   .method-filter {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .sheet > .section-head h2 {
-    font-size: 1.16rem;
   }
   .selection h2 {
     gap: 0.3rem;
@@ -467,11 +455,7 @@
     line-height: 1.32;
   }
   body:not(.larger) .test-run .step-title {
-    font-size: 1.22em;
     line-height: 1.25;
-  }
-  body.guide:not(.larger) .test-run .step-title {
-    font-size: 1.1em;
   }
   body:not(.larger) .test-run .choice-list {
     gap: 0.43rem;
@@ -509,10 +493,7 @@
     padding-block: 0.15rem;
   }
   .guide .risk-run .fold-label {
-    flex-basis: 7.25em;
-  }
-  .guide .risk-run .fold-action {
-    font-size: 1rem;
+    flex-basis: 6.5em;
   }
 }
 @media screen and (max-height: 31rem) {
@@ -588,19 +569,13 @@
     min-height: 26px;
   }
   .larger .mode-card .mode-name {
-    font-size: 1rem;
     margin: 0;
   }
   .larger .mode-card .mode-desc {
-    font-size: 1rem;
     text-wrap: pretty;
   }
   .larger .page-title h1 {
-    font-size: 1.04rem;
     letter-spacing: -0.03em;
-  }
-  .larger .page-title p {
-    font-size: 1em;
   }
   .larger .container-main {
     width: 94%;
@@ -662,9 +637,6 @@
     padding-inline: 0.4em;
     gap: 0.3em;
   }
-  .larger .fold-action {
-    font-size: 1rem;
-  }
   .larger .message-form {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -691,9 +663,6 @@
   .larger .test-run .section-head .btn {
     min-height: 48px;
     padding: 0.32em 0.45em;
-  }
-  .larger .test-run .step-title {
-    font-size: 1.06em;
   }
   .larger .test-run .choice-list {
     grid-template-columns: minmax(0, 1fr);
@@ -739,7 +708,6 @@
   }
   .larger .sheet > .section-head h2 {
     flex-basis: auto;
-    font-size: 1rem;
   }
   .larger :is(.btn, .textlink, .field, .page-title, p) {
     hyphens: auto;

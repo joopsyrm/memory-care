@@ -1084,7 +1084,7 @@ function ResultList({
           const group = cards.filter((r) => category(r) === i)
           return (
             <section key={title} className={i === 1 ? 'panel flow risk-results' : 'panel flow'}>
-              <h2 className="article-heading">{title}</h2>
+              <h2>{title}</h2>
               {group.length ? (
                 group.map((r) => (
                   <RecordCard

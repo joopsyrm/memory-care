@@ -229,7 +229,7 @@ export function Speak({
   if (training && !instruction) return null
   return (
     <div>
-      <button type="button" ref={control} className="tool" onClick={speak}>
+      <button type="button" ref={control} className="tool speak" onClick={speak}>
         {active ? <VolumeX /> : <Volume2 />}
         {active ? 'Остановить' : 'Прослушать'}
       </button>

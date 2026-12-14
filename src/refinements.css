@@ -1,5 +1,4 @@
 .home-hero h1 {
-  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
@@ -191,7 +190,6 @@
     line-height: 1.25;
   }
   .guide .risk-run .step-title {
-    font-size: 1.1em;
     line-height: 1.24;
   }
   .guide .risk-run :is(.btn, .textlink, .choice, summary) {

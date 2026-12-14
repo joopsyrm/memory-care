@@ -1,0 +1,134 @@
+/* Onest. The site scales rem through the root font size. The .larger
+   breakpoint changes layout only. Keep role sizes independent of parents
+   so a dialog, a narrow card or a nested disclosure cannot shrink text. */
+body {
+  --size: 1.125rem;
+  --weight-body: 400;
+  --weight-medium: 500;
+  --weight-heading: 550;
+  --weight-strong: 600;
+  --type-brand: clamp(1.38rem, 0.9rem + 0.75vw, 1.8rem);
+  --type-hero: clamp(2.25rem, 1.9rem + 1.8vw, 3.75rem);
+  --type-page: clamp(2.15rem, 1.5rem + 2.05vw, 3.25rem);
+  --type-section: clamp(1.65 * var(--size), 1.16 * var(--size) + 1vw, 2.2 * var(--size));
+  --type-method: calc(1.65 * var(--size));
+  --type-subtitle: calc(1.32 * var(--size));
+  --type-dialog: calc(1.48 * var(--size));
+  --type-mode: min(1rem + 2.2vw, max(1.25rem, var(--size)));
+  --type-question: calc(1.72 * var(--size));
+  --type-caption: max(1rem, 0.94 * var(--size));
+  --type-action: calc(1.28 * var(--size));
+  font-size: var(--size);
+  font-weight: var(--weight-body);
+}
+body.advanced {
+  --size: 1.0625rem;
+}
+body.guide {
+  --size: 1.4rem;
+  --type-action: calc(1.14 * var(--size));
+  --type-hero: clamp(2.1rem, 1.7rem + 1.7vw, 3.12rem);
+}
+@media (max-width: 76rem) {
+  body {
+    --type-brand: 1.18rem;
+  }
+}
+@media (max-width: 48rem) {
+  body,
+  body.guide {
+    --type-hero: clamp(1.45rem, 0.94rem + 3.8vw, 2.5rem);
+    --type-page: clamp(1.56rem, 1.125rem + 4vw, 2rem);
+    --type-section: clamp(1.22 * var(--size), 1.12rem + 2.2vw, 1.47 * var(--size));
+    --type-method: calc(1.32 * var(--size));
+    --type-dialog: calc(1.2 * var(--size));
+    --type-question: calc(1.22 * var(--size));
+    --type-action: calc(1.15 * var(--size));
+  }
+  body.guide {
+    --type-section: clamp(1.08 * var(--size), 1.25rem + 2vw, 1.24 * var(--size));
+    --type-action: clamp(var(--size), 1.08rem + 2vw, 1.15 * var(--size));
+    --type-dialog: calc(1.1 * var(--size));
+    --type-method: calc(1.22 * var(--size));
+    --type-question: calc(1.1 * var(--size));
+  }
+}
+@media (max-height: 31rem) {
+  body {
+    --type-question: calc(1.22 * var(--size));
+  }
+  body.guide {
+    --type-question: calc(1.1 * var(--size));
+  }
+}
+@media (max-width: 38rem) {
+  body {
+    --type-brand: 1rem;
+  }
+}
+@media (max-width: 22.24rem) {
+  body {
+    --type-brand: 0.9375rem;
+  }
+}
+
+.brand {
+  font-size: var(--type-brand);
+  font-weight: var(--weight-strong);
+}
+h1 {
+  font-size: var(--type-page);
+  font-weight: var(--weight-medium);
+}
+:is(.hero, .home-hero) h1 {
+  font-size: var(--type-hero);
+  font-weight: var(--weight-heading);
+}
+h2,
+.welcome .selection h2 {
+  font-size: var(--type-section);
+  font-weight: var(--weight-heading);
+}
+h3 {
+  font-size: var(--type-subtitle);
+  font-weight: var(--weight-medium);
+}
+.method-heading h2 {
+  font-size: var(--type-method);
+}
+.home-action h3 {
+  font-size: var(--type-action);
+  font-weight: var(--weight-heading);
+}
+.sheet > .section-head h2 {
+  font-size: var(--type-dialog);
+  font-weight: var(--weight-heading);
+}
+.mode-name {
+  font-size: var(--type-mode);
+  font-weight: var(--weight-heading);
+}
+.step-title {
+  font-size: var(--type-question);
+  font-weight: var(--weight-medium);
+}
+.page-title p {
+  font-size: calc(1.08 * var(--size));
+}
+.disclosure > summary {
+  font-size: var(--size);
+  font-weight: var(--weight-strong);
+}
+.fold-action {
+  font-size: var(--type-caption);
+  font-weight: var(--weight-heading);
+}
+.btn,
+.guide .btn {
+  font-size: var(--size);
+  font-weight: var(--weight-heading);
+}
+.tool.speak {
+  font-size: var(--size);
+  font-weight: var(--weight-medium);
+}

@@ -52,7 +52,6 @@
 }
 @media (max-width: 22.24rem) {
   body:not(.larger) header:not(.intro-header) .topline .brand {
-    font-size: 15px;
     gap: 3px;
     width: min-content;
     flex-shrink: 0;
@@ -205,7 +204,6 @@ dialog.mode-drawer .sheet {
   gap: 0.32em;
 }
 .mode-drawer .section-head h2 {
-  font-size: 1.16em;
   margin: 0;
 }
 .mode-drawer .section-head .dismiss {
@@ -282,12 +280,10 @@ dialog.mode-drawer .sheet {
 }
 .mode-option .mode-name {
   font-family: inherit;
-  font-size: 1em;
   line-height: 1.27;
   align-self: center;
-  font-weight: 550;
   margin: 0;
-  padding-block: 0.35em;
+  padding: 0.35em 0;
   margin-block: -0.35em;
 }
 .mode-option .mode-desc {
@@ -335,13 +331,16 @@ dialog.mode-drawer .sheet {
     height: 100%;
   }
 }
-@media (max-width: 25rem) {
+@media (max-width: 27rem) {
+  .mode-drawer .sheet {
+    --sheet-edge: 12px;
+  }
   .mode-option {
-    padding-inline: 0.52em;
-    column-gap: 0.4em;
+    padding-inline: 9px;
+    column-gap: 7px;
   }
   .mode-option .painting {
-    width: 1.65em;
+    width: 30px;
   }
 }
 .larger .mode-option {
@@ -365,6 +364,23 @@ dialog.mode-drawer .sheet {
 }
 .larger .mode-option .mode-desc {
   flex-basis: 100%;
+}
+@media (max-width: 48rem), (max-height: 31rem) {
+  .larger .mode-drawer .sheet > .section-head {
+    display: contents;
+  }
+  .larger .mode-drawer .dismiss {
+    position: sticky;
+    order: -1;
+    padding-block: 4px;
+  }
+  .larger .mode-drawer .section-head h2 {
+    margin: 0 0 0.4em;
+  }
+  .larger .mode-option {
+    padding: 10px 8px;
+    gap: 8px;
+  }
 }
 /* Keep the choices and Apply button stationary even on a short laptop. */
 @media (hover: hover) and (max-width: 59.99rem), (hover: hover) and (max-height: 35.99rem) {
@@ -447,16 +463,12 @@ main .view-actions {
 }
 @media (max-width: 30rem) {
   .larger .view-options .text-size-actions {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     width: 100%;
     gap: 4px;
   }
   .larger .view-options .text-size-actions .btn {
     padding-inline: 4px;
     flex: 1;
-    font-size: 1rem;
-  }
-  .larger .view-options .text-size-actions output {
-    font-size: 1rem;
   }
 }

@@ -168,9 +168,6 @@
     width: min(94%, 93rem);
     padding-block: 0.55rem 0.35rem;
   }
-  body:not(.larger) header .brand {
-    font-size: clamp(1.38rem, 1.8vw, 1.8rem);
-  }
   body:not(.larger) .desktop-nav a {
     border-bottom-width: 3px;
   }
@@ -436,7 +433,6 @@ header .tools .theme-switch.tool span.swatch,
     column-gap: 0.45rem;
   }
   body:is(.standard, .advanced):not(.larger):has(.home-hero) header .brand {
-    font-size: 1.18rem;
     gap: 0.35rem;
   }
   body:is(.standard, .advanced):not(.larger):has(.home-hero) header .brand svg {
@@ -537,13 +533,8 @@ body.on-welcome .welcome .hero {
   min-height: clamp(19.25rem, 23.5vw, 25rem);
 }
 body:not(.larger) :is(.home-hero, .hero) h1 {
-  font-size: clamp(2.5rem, 4.22vw, 4.24rem);
   letter-spacing: -0.036em;
-  font-weight: 550;
   line-height: 1.11;
-}
-body.on-welcome:not(.larger) .welcome .hero h1 {
-  font-size: clamp(2.5rem, 3.95vw, 4.05rem);
 }
 body.on-welcome .hero p {
   margin: 0.75rem auto 0;
@@ -562,9 +553,6 @@ body:not(.larger, .guide) .container-main:has(.home-hero) {
 @media (min-width: 48.01rem) {
   body:is(.standard, .advanced) .home-hero {
     min-height: clamp(216px, 19.85vw, 290px);
-  }
-  body:is(.standard, .advanced):not(.larger) .home-hero h1 {
-    font-size: clamp(2.25rem, 4vw, 3.75rem);
   }
 }
 /* Give enlarged text a wider clear area between the trees and the sail. */
@@ -587,11 +575,6 @@ body:not(.larger, .guide) .container-main:has(.home-hero) {
   padding-inline: 1.35%;
   margin-top: 0.1rem;
 }
-.home-hero + .section-head h2,
-.home-hero ~ .daily-plan h2 {
-  font-size: clamp(1.85rem, 2.52vw, 2.5rem);
-  font-weight: 550;
-}
 .action-grid {
   margin-inline: 0.55%;
   gap: clamp(0.84rem, 1.05vw, 1.08rem);
@@ -604,13 +587,10 @@ body:not(.larger, .guide) .container-main:has(.home-hero) {
 }
 .home-action h3 {
   margin-bottom: 0.35em;
-  font-size: clamp(1.31rem, 1.68vw, 1.58rem);
   line-height: 1.22;
   letter-spacing: -0.035em;
-  font-weight: 560;
 }
 .home-action p {
-  font-size: clamp(var(--size), 1.24vw, 1.2rem);
   text-wrap: pretty;
 }
 .home-action > svg {
@@ -687,12 +667,6 @@ body:not(.larger, .guide) .container-main:has(.home-hero) {
 .guide .action-grid .home-action {
   padding: 1.35rem 1.4rem;
 }
-.guide .home-action h3 {
-  font-size: 1.14em;
-}
-.guide:not(.larger) .home-hero h1 {
-  font-size: clamp(2.08rem, 4.16vw, 3.12rem);
-}
 @media (max-width: 48rem) {
   body.on-welcome:not(.larger) .welcome .hero {
     padding: 1.55rem 0.55rem clamp(7.5rem, 26.5vw, 10.5rem);
@@ -700,9 +674,6 @@ body:not(.larger, .guide) .container-main:has(.home-hero) {
   }
   body.on-welcome .welcome .hero {
     margin: 0 auto 1.2rem;
-  }
-  body.on-welcome:not(.larger) .welcome .hero h1 {
-    font-size: clamp(1.56rem, 8.25vw, 2.6rem);
   }
   /* The home headline and the lake share a single frame on phones.
      Position the boat from the right edge, independent of the crop. */
@@ -712,7 +683,6 @@ body:not(.larger, .guide) .container-main:has(.home-hero) {
     place-content: start center;
   }
   :root body:not(.larger) .home-hero h1 {
-    font-size: clamp(1.5rem, 7.65vw, 2.5rem);
     line-height: 1.13;
   }
   .home-hero .lake :is(img, video, canvas) {
@@ -745,10 +715,6 @@ body:not(.larger, .guide) .container-main:has(.home-hero) {
       transparent 43%
     );
   }
-  .home-hero + .section-head h2,
-  .home-hero ~ .daily-plan h2 {
-    font-size: 1.65rem;
-  }
   .home-hero ~ .daily-plan {
     padding: 1.1rem;
   }
@@ -763,9 +729,6 @@ body:not(.larger, .guide) .container-main:has(.home-hero) {
   }
   .night body:not(.larger) .hero .lake::after {
     background: linear-gradient(to bottom, var(--bg), transparent 13%);
-  }
-  .home-action h3 {
-    font-size: 1.29rem;
   }
   .home-action > svg {
     width: 1.85rem;
@@ -824,11 +787,6 @@ body.larger .action-grid {
   flex-direction: column;
   padding: 1rem;
   gap: 0.75rem;
-}
-.larger .home-action h3,
-.larger .home-hero ~ .daily-plan h2,
-.larger .section-head h2 {
-  font-size: 1.15em;
 }
 @media (forced-colors: active) {
   .swatch,

@@ -143,9 +143,6 @@
   .test-run .row.between .btn {
     flex: auto;
   }
-  .test-run .step-title {
-    font-size: 1.34em;
-  }
   .test-run .panel {
     padding: 1rem;
   }

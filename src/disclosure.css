@@ -28,7 +28,6 @@
   background: var(--fold-surface);
   color: var(--navy);
   box-shadow: var(--surface-rest);
-  font-weight: 600;
   line-height: 1.35;
   transition:
     transform 0.17s var(--motion-curve),
@@ -60,8 +59,6 @@
   align-items: center;
   column-gap: 0.3em;
   color: var(--fold-accent);
-  font-size: max(1rem, 0.94em);
-  font-weight: 550;
 }
 /* Reserve space for both captions so the title never reflows on a toggle. */
 .fold-action span {
