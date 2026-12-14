@@ -51,7 +51,7 @@
 
 ## Запуск из исходников
 
-Проект использует React, TypeScript, Tailwind CSS, Vite, Lucide и локальные переменные шрифты Lora и Onest. Проверенная среда — Node.js 24 и pnpm 11.
+Проект использует React, TypeScript, Tailwind CSS, Vite, Lucide и локальный вариативный шрифт Onest. Проверенная среда — Node.js 24 и pnpm 11.
 
 ```sh
 pnpm install --frozen-lockfile
