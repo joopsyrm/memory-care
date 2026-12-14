@@ -293,10 +293,7 @@ html:has(#result-list) {
   row-gap: 0.35em;
 }
 .record-identity h3 {
-  font:
-    600 1.1em/1.35 'Onest Variable',
-    Arial,
-    sans-serif;
+  font: 600 1.1em/1.35 var(--font-sans);
   letter-spacing: -0.012em;
 }
 .report-fold {
@@ -334,10 +331,7 @@ html:has(#result-list) {
   color: var(--heading);
 }
 .result-headline h4 {
-  font:
-    600 1.04em/1.32 'Onest Variable',
-    Arial,
-    sans-serif;
+  font: 600 1.04em/1.32 var(--font-sans);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }

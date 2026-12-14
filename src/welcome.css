@@ -97,10 +97,7 @@
   stroke-width: 1.55;
 }
 .welcome-benefits h3 {
-  font:
-    600 1.08em/1.26 'Onest Variable',
-    Arial,
-    sans-serif;
+  font: 600 1.08em/1.26 var(--font-sans);
   letter-spacing: -0.02em;
   margin: 0.07em 0 0.32em;
 }

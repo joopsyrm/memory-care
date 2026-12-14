@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/lora';
 @import '@fontsource-variable/onest';
 @source not "../docs";
 @source not "../dist";
@@ -16,15 +15,24 @@
   --blue: #e8eff5;
   --sand: #f2eade;
   --btntext: white;
-  --serif: 'Lora Variable', Georgia, serif;
+  --font-sans: 'Onest Variable', Arial, sans-serif;
   --shadow: 0 6px 24px #1f2a4409, 0 1px 3px #1f2a4405;
   color: var(--navy);
   background: var(--bg);
-  font-family: 'Onest Variable', Arial, sans-serif;
+  font-family: var(--font-sans);
   font-synthesis: none;
 }
 * {
   box-sizing: border-box;
+}
+button,
+input,
+textarea,
+select,
+option,
+optgroup,
+::file-selector-button {
+  font-family: inherit;
 }
 body {
   margin: 0;
@@ -68,7 +76,6 @@ h2,
 h3,
 .mode-name,
 .brand {
-  font-family: var(--serif);
   font-weight: 500;
   line-height: 1.22;
   letter-spacing: -0.025em;

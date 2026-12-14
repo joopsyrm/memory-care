@@ -421,9 +421,6 @@ header .tools .theme-switch.tool span.swatch,
   }
 }
 /* Scenic windows. Text stays in normal flow at any text scale. */
-body:has(.home-hero) {
-  --serif: 'Onest Variable', Arial, sans-serif;
-}
 /* Keep the desktop header, landscape and actions on the same centre line. */
 @media (min-width: 64rem) {
   body:is(.standard, .advanced):has(.home-hero) {
