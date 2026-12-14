@@ -1,0 +1,30 @@
+{
+  "name": "memory-care",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "test": "node tests/results.mjs && node tests/assistant.mjs && node tests/tour.mjs && node tests/minute.mjs",
+    "build": "tsc --noEmit && vite build",
+    "build:pages": "pnpm test && pnpm build && node tools/prepare-pages.mjs",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/lora": "^5.2.0",
+    "@fontsource-variable/onest": "^5.2.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}
